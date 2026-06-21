@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────────────────
+   GraveSeek — "The Archive".
+   Set like a lapidary register: cool limestone paper, slate ink, a verdigris
+   accent (the green of aged bronze plaques) for links and structure, and a soft
+   brass highlight reserved for the Pro tier and the mark. Tokens are the single
+   source of truth and re-skin the whole component tree from this file alone.
+   ────────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  --color-paper: #f4f2ea;
+  --color-stone: #e7e3d6;
+
+  /* Ink — cool slate, near-black down to soft grey. */
+  --color-ink-50: #eef1ee;
+  --color-ink-100: #e2e6e2;
+  --color-ink-200: #cdd2ce;
+  --color-ink-300: #a7afaa;
+  --color-ink-400: #828c87;
+  --color-ink-500: #626d68;
+  --color-ink-600: #4b5651;
+  --color-ink-700: #37413d;
+  --color-ink-800: #272f2c;
+  --color-ink-900: #1a201e;
+  --color-ink-950: #101413;
+
+  /* Moss — verdigris / aged bronze. Links, structure, accents. */
+  --color-moss-50: #e9f1ee;
+  --color-moss-100: #d3e2dc;
+  --color-moss-200: #abc8bd;
+  --color-moss-300: #7ba797;
+  --color-moss-400: #4d8472;
+  --color-moss-500: #356a58;
+  --color-moss-600: #2a5446;
+  --color-moss-700: #1f4036;
+
+  /* Brass — warm metallic. Highlights, the Pro tier and the mark. */
+  --color-brass-100: #ecddbe;
+  --color-brass-300: #d6bd8c;
+  --color-brass-400: #c0a05f;
+  --color-brass-500: #a8843e;
+  --color-brass-600: #8a6a2f;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", monospace;
+}
+
+:root { color-scheme: light; }
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink-800);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: #cdd9cf; color: var(--color-ink-950); }
+
+a { text-underline-offset: 3px; }
+
+.tabular { font-feature-settings: "tnum" 1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+
+/* Small-caps running label / eyebrow. */
+.label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.66rem;
+  font-weight: 500;
+}
+
+/* Lead-paragraph drop cap. */
+.dropcap::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-weight: 600;
+  font-size: 3.4em;
+  line-height: 0.74;
+  margin: 0.05em 0.09em 0 0;
+  color: var(--color-moss-600);
+}
+
+.rule { border-top: 1px solid var(--color-ink-200); }
+.rule-thick { border-top: 2px solid var(--color-ink-900); }
+.rule-masthead { border-top: 2px solid var(--color-ink-900); box-shadow: 0 3px 0 -2px var(--color-ink-200); }
+
+/* Faint engraved-paper grid for figure grounds. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(26, 32, 30, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 32, 30, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Soft quarry texture for the hero. */
+.quarry {
+  background:
+    radial-gradient(60% 70% at 82% 8%, rgba(42, 84, 70, 0.06), transparent 60%),
+    radial-gradient(55% 65% at 4% 96%, rgba(168, 132, 62, 0.05), transparent 55%);
+}
+
+.select-control {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23626d68' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 1.05rem;
+  padding-right: 2.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-rise { animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+
+@media print {
+  header, footer { display: none !important; }
+  main { max-width: 100% !important; padding: 0 !important; }
+  .print\:hidden { display: none !important; }
+  .quarry { background: none !important; }
+  * { box-shadow: none !important; }
+}

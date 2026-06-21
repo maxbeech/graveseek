@@ -27,8 +27,8 @@ export default function Og() {
             <path d={MARK.rule} stroke={COLOR.paper} strokeWidth={1.4} strokeLinecap="round" />
             <path d={MARK.plaque} fill={COLOR.paper} />
           </svg>
-          <div style={{ fontSize: 44, fontWeight: 600, color: COLOR.ink900 }}>
-            Grave<span style={{ color: COLOR.moss600 }}>Seek</span>
+          <div style={{ display: "flex", fontSize: 44, fontWeight: 600, color: COLOR.ink900 }}>
+            <span>Grave</span><span style={{ color: COLOR.moss600 }}>Seek</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
